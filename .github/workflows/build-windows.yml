@@ -1,0 +1,15 @@
+name: Windows VST3
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v5
+      - run: cmake -B build -A x64 -DMODETRACK_TESTS=ON
+      - run: cmake --build build --config Release --target dsp_tests ModeTrackComp_VST3 --parallel
+      - run: ./build/Release/dsp_tests.exe
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ModeTrackComp-Windows-x64
+          path: build/ModeTrackComp_artefacts/Release/VST3/
+          if-no-files-found: error
